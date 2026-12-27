@@ -110,8 +110,8 @@ function applyLang(){document.documentElement.lang=lang;document.documentElement
 document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
 document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
 document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
-document.querySelectorAll(".wall").forEach((w,i)=>{w.querySelector("small").textContent=WALLNAMES[i][lang==="ar"?"catAr":"catEn"];w.querySelector("h3").textContent=WALLNAMES[i][lang];});
-document.querySelectorAll(".filterbtn").forEach(b=>{let k=b.dataset.filter;b.textContent=k==="all"?t("filterAll"):(lang==="ar"?WALLNAMES.find(w=>w.cat===k).catAr:WALLNAMES.find(w=>w.cat===k).catEn);});
+document.querySelectorAll(".wall").forEach((w,i)=>{w.querySelector("small").textContent=CATS[WALLNAMES[i].cat][lang]+" · "+WALLNAMES[i][lang==="ar"?"subAr":"subEn"];w.querySelector("h3").textContent=WALLNAMES[i][lang];});
+document.querySelectorAll(".filterbtn").forEach(b=>{let k=b.dataset.filter;b.textContent=k==="all"?t("filterAll"):CATS[k][lang];});
 localStorage.setItem("ksa_lang",lang);renderCart();}
 function toggleLang(){lang=lang==="ar"?"en":"ar";applyLang()}
 function openCart(){document.getElementById("drawer").classList.add("open")}
